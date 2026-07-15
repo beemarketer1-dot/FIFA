@@ -1,0 +1,1351 @@
+/* ==========================================================================
+   FIFA Match Day Prediction Arena - Premium Dark Theme CSS
+   ========================================================================== */
+
+:root {
+    --bg-dark: #070a10;
+    --bg-card: rgba(20, 28, 44, 0.75);
+    --bg-card-hover: rgba(30, 41, 64, 0.85);
+    --border-glass: rgba(255, 255, 255, 0.1);
+    --border-glow: rgba(255, 255, 255, 0.25);
+    
+    /* Team Colors */
+    --arg-primary: #00d2ff;
+    --arg-secondary: #3a7bd5;
+    --arg-gold: #ffd700;
+    --arg-glow: rgba(0, 210, 255, 0.45);
+    
+    --eng-primary: #ff1e56;
+    --eng-secondary: #b80032;
+    --eng-white: #ffffff;
+    --eng-glow: rgba(255, 30, 86, 0.45);
+    
+    /* Text Colors */
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --text-accent: #38bdf8;
+    
+    /* Utility Colors */
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    
+    /* Shadows & Transitions */
+    --shadow-glass: 0 20px 50px rgba(0, 0, 0, 0.65);
+    --transition-smooth: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, .brand, .team-name, .countdown-timer {
+    font-family: 'Outfit', sans-serif;
+}
+
+/* ==========================================================================
+   Background Glow & Stadium Overlays
+   ========================================================================== */
+.stadium-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, rgba(7, 10, 16, 0.65) 0%, rgba(7, 10, 16, 0.95) 100%),
+                url('./assets/stadium.png') center/cover no-repeat;
+    z-index: -2;
+    opacity: 0.45;
+}
+
+.bg-glow {
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    filter: blur(140px);
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.35;
+    animation: floatGlow 12s infinite alternate ease-in-out;
+}
+
+.bg-glow-arg {
+    top: -10%;
+    left: -10%;
+    background: radial-gradient(circle, var(--arg-primary) 0%, transparent 70%);
+}
+
+.bg-glow-eng {
+    bottom: -10%;
+    right: -10%;
+    background: radial-gradient(circle, var(--eng-primary) 0%, transparent 70%);
+    animation-delay: -6s;
+}
+
+@keyframes floatGlow {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(60px, 40px) scale(1.15); }
+}
+
+/* ==========================================================================
+   Navigation Bar
+   ========================================================================== */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(11, 16, 26, 0.8);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-glass);
+    padding: 1rem 0;
+}
+
+.nav-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--text-main);
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.brand-icon {
+    font-size: 1.6rem;
+    animation: spinSlow 20s infinite linear;
+}
+
+@keyframes spinSlow {
+    100% { transform: rotate(360deg); }
+}
+
+.highlight {
+    background: linear-gradient(135deg, var(--arg-primary), var(--eng-primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-actions {
+    flex-shrink: 0;
+}
+
+.live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    color: #fca5a5;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--danger);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--danger);
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(0.95); opacity: 1; }
+    50% { transform: scale(1.4); opacity: 0.5; }
+    100% { transform: scale(0.95); opacity: 1; }
+}
+
+/* ==========================================================================
+   Main Layout & Hero Section
+   ========================================================================== */
+.main-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+}
+
+.hero-section {
+    text-align: center;
+    margin-bottom: 3.5rem;
+}
+
+.tournament-tag {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 0.4rem 1.2rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--arg-gold);
+    margin-bottom: 1rem;
+}
+
+.hero-title {
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+}
+
+.gradient-text {
+    background: linear-gradient(135deg, #ffffff 0%, var(--arg-primary) 50%, var(--eng-primary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+    font-size: clamp(1rem, 1.8vw, 1.25rem);
+    color: var(--text-muted);
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+/* ==========================================================================
+   Match Showdown Cards
+   ========================================================================== */
+.match-showdown {
+    display: grid;
+    grid-template-columns: 1fr minmax(240px, 0.8fr) 1fr;
+    gap: 2rem;
+    align-items: center;
+    margin-bottom: 4rem;
+}
+
+@media (max-width: 992px) {
+    .match-showdown {
+        grid-template-columns: 1fr;
+    }
+}
+
+.team-card {
+    position: relative;
+    background: var(--bg-card);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border-glass);
+    border-radius: 24px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    transition: var(--transition-smooth);
+    overflow: hidden;
+    box-shadow: var(--shadow-glass);
+}
+
+.team-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--border-glow);
+}
+
+.team-glow {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: 0.5;
+    z-index: 0;
+}
+
+.team-arg .team-glow { background: var(--arg-primary); }
+.team-eng .team-glow { background: var(--eng-primary); }
+
+.team-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+.team-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.team-arg .team-rank { color: var(--arg-primary); }
+.team-eng .team-rank { color: var(--eng-primary); }
+
+.team-emblem-wrapper {
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.team-emblem {
+    max-height: 130px;
+    max-width: 130px;
+    object-fit: contain;
+    filter: drop-shadow(0 15px 25px rgba(0,0,0,0.6));
+    transition: transform 0.4s ease;
+}
+
+.team-card:hover .team-emblem {
+    transform: scale(1.08) rotate(3deg);
+}
+
+.team-name {
+    font-size: 2rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    margin-bottom: 0.2rem;
+}
+
+.team-nickname {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 1.5rem;
+}
+
+.team-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    background: rgba(0, 0, 0, 0.25);
+    padding: 1rem;
+    border-radius: 16px;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.stat-value {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.text-success { color: var(--success); }
+
+/* Vote Progress Bars */
+.vote-progress-container {
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+.vote-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    color: var(--text-muted);
+}
+
+.vote-percentage {
+    font-weight: 800;
+    color: var(--text-main);
+}
+
+.progress-bar {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fill-arg { background: linear-gradient(90deg, #0072ff, var(--arg-primary)); box-shadow: 0 0 10px var(--arg-primary); }
+.fill-eng { background: linear-gradient(90deg, #b80032, var(--eng-primary)); box-shadow: 0 0 10px var(--eng-primary); }
+
+.btn-quick-select {
+    width: 100%;
+    padding: 0.85rem;
+    border-radius: 14px;
+    border: 1px solid var(--border-glass);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-main);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.team-arg .btn-quick-select:hover {
+    background: var(--arg-primary);
+    color: #000;
+    box-shadow: 0 0 20px var(--arg-glow);
+}
+
+.team-eng .btn-quick-select:hover {
+    background: var(--eng-primary);
+    color: #fff;
+    box-shadow: 0 0 20px var(--eng-glow);
+}
+
+/* Versus Center */
+.versus-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    text-align: center;
+}
+
+.vs-badge {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--arg-primary), var(--eng-primary));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 900;
+    font-size: 1.4rem;
+    color: #fff;
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+}
+
+.countdown-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--border-glass);
+    padding: 1.5rem;
+    border-radius: 20px;
+    width: 100%;
+}
+
+.countdown-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.countdown-timer {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--arg-gold);
+    letter-spacing: 2px;
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+    margin-bottom: 0.5rem;
+}
+
+.stadium-name {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.odds-pills {
+    display: flex;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.odds-pill {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 0.6rem;
+    font-size: 0.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.odds-pill span { color: var(--text-muted); font-size: 0.7rem; }
+.odds-pill strong { color: var(--text-main); font-size: 0.95rem; }
+
+/* ==========================================================================
+   Prediction Form Section
+   ========================================================================== */
+.predict-section {
+    margin-bottom: 4rem;
+}
+
+.glass-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(24px);
+    border: 1px solid var(--border-glass);
+    border-radius: 28px;
+    padding: 3rem;
+    box-shadow: var(--shadow-glass);
+}
+
+.form-header {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.form-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--arg-primary), var(--arg-secondary));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    box-shadow: 0 10px 25px rgba(0, 210, 255, 0.3);
+}
+
+.form-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 0.3rem;
+}
+
+.form-subtitle {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.prediction-form {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.input-group label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.required {
+    color: var(--danger);
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    left: 1.2rem;
+    font-size: 1.1rem;
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 1rem 1.2rem 1rem 3.2rem;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 1rem;
+    transition: var(--transition-smooth);
+}
+
+.input-wrapper input:focus {
+    outline: none;
+    border-color: var(--arg-primary);
+    background: rgba(0, 0, 0, 0.5);
+    box-shadow: 0 0 0 4px rgba(0, 210, 255, 0.15);
+}
+
+/* Winner Options Cards */
+.winner-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.winner-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.option-content {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    background: rgba(0, 0, 0, 0.35);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 18px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+}
+
+.option-flag {
+    font-size: 2.2rem;
+}
+
+.option-details {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.option-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--text-main);
+}
+
+.option-desc {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.radio-check {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-smooth);
+}
+
+/* Radio Checked States */
+.winner-option input[type="radio"]:checked + .option-content {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.option-arg input[type="radio"]:checked + .option-content {
+    border-color: var(--arg-primary);
+    box-shadow: 0 0 25px rgba(0, 210, 255, 0.25);
+}
+
+.option-arg input[type="radio"]:checked + .option-content .radio-check {
+    border-color: var(--arg-primary);
+    background: var(--arg-primary);
+}
+
+.option-arg input[type="radio"]:checked + .option-content .radio-check::after {
+    content: '✓';
+    color: #000;
+    font-weight: 900;
+    font-size: 0.85rem;
+}
+
+.option-eng input[type="radio"]:checked + .option-content {
+    border-color: var(--eng-primary);
+    box-shadow: 0 0 25px rgba(255, 30, 86, 0.25);
+}
+
+.option-eng input[type="radio"]:checked + .option-content .radio-check {
+    border-color: var(--eng-primary);
+    background: var(--eng-primary);
+}
+
+.option-eng input[type="radio"]:checked + .option-content .radio-check::after {
+    content: '✓';
+    color: #fff;
+    font-weight: 900;
+    font-size: 0.85rem;
+}
+
+/* Score Picker */
+.score-picker {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    max-width: 220px;
+}
+
+.score-input {
+    width: 80px;
+    padding: 0.8rem;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    color: var(--text-main);
+    font-size: 1.25rem;
+    font-weight: 800;
+    text-align: center;
+    font-family: 'Outfit', sans-serif;
+}
+
+.score-divider {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text-muted);
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 1rem 2rem;
+    border-radius: 16px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: var(--transition-smooth);
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--arg-primary) 0%, #0072ff 50%, var(--eng-primary) 100%);
+    background-size: 200% auto;
+    color: #fff;
+    box-shadow: 0 10px 30px rgba(0, 210, 255, 0.3);
+}
+
+.btn-primary:hover {
+    background-position: right center;
+    transform: translateY(-2px);
+    box-shadow: 0 15px 35px rgba(255, 30, 86, 0.4);
+}
+
+.btn-outline {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-glass);
+    color: var(--text-main);
+}
+
+.btn-outline:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.btn-sm {
+    padding: 0.5rem 1.25rem;
+    font-size: 0.85rem;
+    border-radius: 10px;
+}
+
+.btn-block {
+    width: 100%;
+}
+
+.form-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.security-note {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Live Community Stream
+   ========================================================================== */
+.live-feed-section {
+    background: rgba(15, 23, 38, 0.6);
+    border: 1px solid var(--border-glass);
+    border-radius: 24px;
+    padding: 2rem;
+}
+
+.feed-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.feed-header h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.2rem;
+}
+
+.live-dot-green {
+    width: 10px;
+    height: 10px;
+    background: var(--success);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--success);
+    animation: pulse 1.5s infinite;
+}
+
+.total-predictions {
+    font-size: 0.85rem;
+    color: var(--text-accent);
+    font-weight: 700;
+}
+
+.ticker-wrapper {
+    overflow: hidden;
+    position: relative;
+}
+
+.prediction-ticker {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    max-height: 220px;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+}
+
+.prediction-ticker::-webkit-scrollbar {
+    width: 4px;
+}
+.prediction-ticker::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+}
+
+.ticker-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem 1.2rem;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 14px;
+    border-left: 3px solid transparent;
+    font-size: 0.9rem;
+    animation: fadeIn 0.4s ease;
+}
+
+.arg-item { border-left-color: var(--arg-primary); }
+.eng-item { border-left-color: var(--eng-primary); }
+
+.ticker-avatar { font-size: 1.4rem; }
+.ticker-text { flex: 1; }
+.ticker-time { font-size: 0.75rem; color: var(--text-muted); }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.footer {
+    margin-top: 4rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 2.5rem 0;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.footer-content {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.footer-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.footer-links a:hover {
+    color: var(--text-main);
+}
+
+/* ==========================================================================
+   Modal & VIP Ticket
+   ========================================================================== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(7, 10, 16, 0.85);
+    backdrop-filter: blur(12px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    position: relative;
+    max-width: 550px;
+    width: 100%;
+    transform: scale(0.9);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal-overlay.active .modal-content {
+    transform: scale(1);
+}
+
+.modal-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: #fff;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ticket-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.ticket-badge {
+    display: inline-block;
+    background: rgba(255, 215, 0, 0.15);
+    border: 1px solid rgba(255, 215, 0, 0.4);
+    color: var(--arg-gold);
+    padding: 0.35rem 1rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+}
+
+.ticket-header h3 {
+    font-size: 1.8rem;
+    margin-bottom: 0.3rem;
+}
+
+/* VIP Ticket Visual Box */
+.ticket-card {
+    background: linear-gradient(145deg, #162033 0%, #0c121e 100%);
+    border: 2px solid rgba(0, 210, 255, 0.3);
+    border-radius: 22px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    margin-bottom: 2rem;
+}
+
+.ticket-card.eng-theme {
+    border-color: rgba(255, 30, 86, 0.4);
+}
+
+.ticket-watermark {
+    position: absolute;
+    right: -20px;
+    bottom: -20px;
+    font-size: 11rem;
+    opacity: 0.04;
+    pointer-events: none;
+    transform: rotate(-15deg);
+}
+
+.ticket-top {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 1.2rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.15);
+}
+
+.ticket-match {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.ticket-vs {
+    background: var(--arg-gold);
+    color: #000;
+    padding: 0.15rem 0.5rem;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    font-weight: 900;
+}
+
+.ticket-id {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-family: monospace;
+}
+
+.ticket-body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.ticket-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.ticket-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.ticket-info .label {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.2rem;
+}
+
+.ticket-info .value {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.ticket-info .winner-value {
+    font-size: 1.3rem;
+    color: var(--arg-primary);
+}
+
+.eng-theme .ticket-info .winner-value {
+    color: var(--eng-primary);
+}
+
+.ticket-footer {
+    background: rgba(0, 0, 0, 0.4);
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.barcode {
+    font-family: monospace;
+    letter-spacing: 2px;
+    font-size: 1.1rem;
+    color: var(--text-main);
+}
+
+.modal-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+/* Confetti */
+#confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1001;
+}
+
+/* ==========================================================================
+   Comprehensive Responsive & Mobile Breakpoints
+   ========================================================================== */
+@media (max-width: 768px) {
+    /* Navbar Responsive Layout */
+    .navbar {
+        padding: 0.75rem 0;
+    }
+    .nav-container {
+        padding: 0 1rem;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+    }
+    .live-badge {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        margin-top: 0.25rem;
+        padding: 0.4rem 1rem;
+        white-space: nowrap;
+    }
+    .brand {
+        font-size: 1.25rem;
+    }
+    .brand-icon {
+        font-size: 1.4rem;
+    }
+    
+    /* Hero & Layout */
+    .main-container {
+        padding: 1.5rem 1rem 3rem;
+    }
+    .hero-section {
+        margin-bottom: 2.5rem;
+    }
+    .hero-title {
+        font-size: clamp(1.8rem, 6vw, 2.8rem);
+    }
+    .tournament-tag {
+        font-size: 0.75rem;
+        padding: 0.35rem 1rem;
+        white-space: normal;
+        max-width: 100%;
+    }
+    
+    /* Forms & Glass Card */
+    .glass-card {
+        padding: 1.5rem;
+        border-radius: 20px;
+    }
+    .form-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+        margin-bottom: 1.8rem;
+        padding-bottom: 1.2rem;
+    }
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+    .winner-options {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    /* Score Picker */
+    .score-picker {
+        width: 100%;
+        max-width: 100%;
+        justify-content: center;
+    }
+    .score-input {
+        flex: 1;
+        max-width: 110px;
+    }
+}
+
+@media (max-width: 600px) {
+    /* Team Cards Mobile Optimization */
+    .team-card {
+        padding: 1.8rem 1.25rem;
+        border-radius: 20px;
+    }
+    .team-emblem-wrapper {
+        height: 110px;
+        margin-bottom: 1.2rem;
+    }
+    .team-emblem {
+        max-height: 105px;
+        max-width: 105px;
+    }
+    .team-name {
+        font-size: 1.7rem;
+    }
+    .team-stats {
+        padding: 0.8rem;
+        gap: 0.5rem;
+    }
+    
+    /* Countdown & Versus Center */
+    .countdown-timer {
+        font-size: 1.8rem;
+    }
+    .odds-pills {
+        flex-wrap: wrap;
+        gap: 0.4rem;
+    }
+    .odds-pill {
+        min-width: 30%;
+    }
+    
+    /* Option Card Details */
+    .option-content {
+        padding: 1rem 1.2rem;
+        gap: 0.75rem;
+    }
+    .option-flag {
+        font-size: 1.8rem;
+    }
+    .option-title {
+        font-size: 1.1rem;
+    }
+    
+    /* Live Feed */
+    .live-feed-section {
+        padding: 1.25rem 1rem;
+        border-radius: 18px;
+    }
+    .feed-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    .ticker-item {
+        padding: 0.7rem 0.9rem;
+        font-size: 0.85rem;
+        gap: 0.6rem;
+    }
+    
+    /* Modal / Ticket Mobile Optimization */
+    .modal-overlay {
+        padding: 0.75rem;
+    }
+    .modal-content {
+        max-height: 92vh;
+        overflow-y: auto;
+    }
+    .ticket-card {
+        border-radius: 18px;
+        margin-bottom: 1.5rem;
+    }
+    .ticket-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.4rem;
+        padding: 1rem;
+    }
+    .ticket-body {
+        padding: 1rem;
+        gap: 1rem;
+    }
+    .ticket-row {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+    .ticket-footer {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+        padding: 0.8rem 1rem;
+    }
+    .modal-actions {
+        flex-direction: column;
+        width: 100%;
+        gap: 0.75rem;
+    }
+    .modal-actions .btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 400px) {
+    .brand-text {
+        font-size: 1.15rem;
+    }
+    .btn-sm {
+        padding: 0.4rem 0.9rem;
+        font-size: 0.8rem;
+    }
+    .live-badge {
+        font-size: 0.68rem;
+        padding: 0.35rem 0.6rem;
+    }
+}
+
+/* Print specific styles */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    #vip-ticket-box, #vip-ticket-box * {
+        visibility: visible;
+    }
+    #vip-ticket-box {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 100%;
+        max-width: 500px;
+    }
+}

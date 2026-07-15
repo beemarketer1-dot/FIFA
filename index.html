@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIFA Match Day Prediction | Argentina vs England</title>
+    <meta name="description" content="Predict today's high-stakes FIFA match winner between Argentina and England. Submit your vote and earn VIP rewards!">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Glow Elements -->
+    <div class="bg-glow bg-glow-arg"></div>
+    <div class="bg-glow bg-glow-eng"></div>
+    <div class="stadium-overlay"></div>
+
+    <!-- Navigation Header -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="brand">
+                <span class="brand-icon">⚽</span>
+                <span class="brand-text">FIFA<span class="highlight">PREDICT</span></span>
+            </div>
+            <div class="live-badge">
+                <span class="pulse-dot"></span> LIVE MATCH DAY ARENA
+            </div>
+            <div class="nav-actions">
+                <a href="#predict-section" class="btn btn-outline btn-sm">Predict Now</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Arena -->
+    <main class="main-container">
+        <!-- Hero Title Section -->
+        <section class="hero-section">
+            <div class="tournament-tag">🏆 WORLD ELITE SHOWDOWN 2026</div>
+            <h1 class="hero-title">TODAY'S FEATURED <span class="gradient-text">CLASH</span></h1>
+            <p class="hero-subtitle">Who will claim supremacy on the pitch? Cast your vote below and unlock a chance to win exclusive match-worn gear!</p>
+        </section>
+
+        <!-- Match Versus Cards Section -->
+        <section class="match-showdown">
+            <!-- Argentina Card -->
+            <div class="team-card team-arg" id="card-argentina">
+                <div class="team-glow"></div>
+                <div class="team-header">
+                    <span class="team-rank">#1 WORLD RANK</span>
+                    <span class="team-stars">⭐⭐⭐</span>
+                </div>
+                <div class="team-emblem-wrapper">
+                    <img src="./assets/argentina.png" alt="Argentina Crest" class="team-emblem">
+                </div>
+                <h2 class="team-name">ARGENTINA</h2>
+                <span class="team-nickname">La Albiceleste</span>
+                <div class="team-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Win Rate</span>
+                        <span class="stat-value">84%</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Form</span>
+                        <span class="stat-value text-success">W-W-W-D-W</span>
+                    </div>
+                </div>
+                <!-- Live Community Vote Progress -->
+                <div class="vote-progress-container">
+                    <div class="vote-header">
+                        <span>Community Votes</span>
+                        <span class="vote-percentage" id="arg-percent">54%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill fill-arg" id="arg-progress" style="width: 54%;"></div>
+                    </div>
+                </div>
+                <button type="button" class="btn-quick-select" onclick="selectTeamQuick('argentina')">Choose Argentina</button>
+            </div>
+
+            <!-- VS Center Info -->
+            <div class="versus-center">
+                <div class="vs-badge">VS</div>
+                <div class="countdown-card">
+                    <span class="countdown-label">KICKOFF IN</span>
+                    <div class="countdown-timer" id="countdown-timer">03:14:28</div>
+                    <span class="stadium-name">📍 Lusail Iconic Stadium</span>
+                </div>
+                <div class="odds-pills">
+                    <div class="odds-pill"><span>ARG</span> <strong>1.85</strong></div>
+                    <div class="odds-pill"><span>DRAW</span> <strong>3.40</strong></div>
+                    <div class="odds-pill"><span>ENG</span> <strong>2.10</strong></div>
+                </div>
+            </div>
+
+            <!-- England Card -->
+            <div class="team-card team-eng" id="card-england">
+                <div class="team-glow"></div>
+                <div class="team-header">
+                    <span class="team-rank">#4 WORLD RANK</span>
+                    <span class="team-stars">⭐</span>
+                </div>
+                <div class="team-emblem-wrapper">
+                    <img src="./assets/england.png" alt="England Crest" class="team-emblem">
+                </div>
+                <h2 class="team-name">ENGLAND</h2>
+                <span class="team-nickname">The Three Lions</span>
+                <div class="team-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Win Rate</span>
+                        <span class="stat-value">79%</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Form</span>
+                        <span class="stat-value text-success">W-W-W-W-L</span>
+                    </div>
+                </div>
+                <!-- Live Community Vote Progress -->
+                <div class="vote-progress-container">
+                    <div class="vote-header">
+                        <span>Community Votes</span>
+                        <span class="vote-percentage" id="eng-percent">46%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill fill-eng" id="eng-progress" style="width: 46%;"></div>
+                    </div>
+                </div>
+                <button type="button" class="btn-quick-select" onclick="selectTeamQuick('england')">Choose England</button>
+            </div>
+        </section>
+
+        <!-- Prediction Form Section -->
+        <section class="predict-section" id="predict-section">
+            <div class="form-container glass-card">
+                <div class="form-header">
+                    <div class="form-icon">⚡</div>
+                    <div>
+                        <h2 class="form-title">Official Match Prediction Entry</h2>
+                        <p class="form-subtitle">Fill in your details and select your expected winner to enter the national prediction draw.</p>
+                    </div>
+                </div>
+
+                <form id="prediction-form" class="prediction-form" onsubmit="handleFormSubmit(event)">
+                    <div class="form-grid">
+                        <!-- Name Field -->
+                        <div class="input-group">
+                            <label for="fullName">Your Full Name <span class="required">*</span></label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">👤</span>
+                                <input type="text" id="fullName" name="fullName" placeholder="e.g. Lionel Messi" required autocomplete="name">
+                            </div>
+                        </div>
+
+                        <!-- Phone Field -->
+                        <div class="input-group">
+                            <label for="phoneNumber">Phone Number <span class="required">*</span></label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">📱</span>
+                                <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="e.g. +1 (555) 019-2834" required autocomplete="tel">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Multiple Choice Winner Selection -->
+                    <div class="input-group choice-group">
+                        <label>Select Today's Winner (Multiple Choice) <span class="required">*</span></label>
+                        <div class="winner-options">
+                            <label class="winner-option option-arg">
+                                <input type="radio" name="winnerChoice" value="argentina" required id="radio-argentina" onchange="syncSelection('argentina')">
+                                <div class="option-content">
+                                    <span class="option-flag">🇦🇷</span>
+                                    <div class="option-details">
+                                        <span class="option-title">Argentina</span>
+                                        <span class="option-desc">Sky Blue Victory</span>
+                                    </div>
+                                    <div class="radio-check"></div>
+                                </div>
+                            </label>
+
+                            <label class="winner-option option-eng">
+                                <input type="radio" name="winnerChoice" value="england" required id="radio-england" onchange="syncSelection('england')">
+                                <div class="option-content">
+                                    <span class="option-flag">🏴󠁧󠁢󠁥󠁮󠁧󠁿</span>
+                                    <div class="option-details">
+                                        <span class="option-title">England</span>
+                                        <span class="option-desc">Three Lions Triumph</span>
+                                    </div>
+                                    <div class="radio-check"></div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Bonus Exact Score Prediction -->
+                    <div class="input-group">
+                        <label for="scorePrediction">Predicted Final Score (Optional Bonus)</label>
+                        <div class="score-picker">
+                            <input type="number" id="argScore" placeholder="ARG" min="0" max="15" value="2" class="score-input">
+                            <span class="score-divider">-</span>
+                            <input type="number" id="engScore" placeholder="ENG" min="0" max="15" value="1" class="score-input">
+                        </div>
+                    </div>
+
+                    <div class="form-footer">
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <span>Submit Official Prediction</span>
+                            <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </button>
+                        <p class="security-note">🔒 Your prediction is timestamped and secured on the live leaderboard.</p>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Live Community Activity Feed -->
+        <section class="live-feed-section">
+            <div class="feed-header">
+                <h3><span class="live-dot-green"></span> Live Prediction Stream</h3>
+                <span class="total-predictions" id="total-count">Total Votes: 12,842</span>
+            </div>
+            <div class="ticker-wrapper">
+                <div class="prediction-ticker" id="prediction-ticker">
+                    <div class="ticker-item arg-item">
+                        <span class="ticker-avatar">🇦🇷</span>
+                        <span class="ticker-text"><strong>Carlos M.</strong> predicted <strong>Argentina</strong> to win (3-1)</span>
+                        <span class="ticker-time">Just now</span>
+                    </div>
+                    <div class="ticker-item eng-item">
+                        <span class="ticker-avatar">🏴󠁧󠁢󠁥󠁮󠁧󠁿</span>
+                        <span class="ticker-text"><strong>Harry B.</strong> predicted <strong>England</strong> to win (2-1)</span>
+                        <span class="ticker-time">12s ago</span>
+                    </div>
+                    <div class="ticker-item arg-item">
+                        <span class="ticker-avatar">🇦🇷</span>
+                        <span class="ticker-text"><strong>Rodrigo D.</strong> predicted <strong>Argentina</strong> to win (2-0)</span>
+                        <span class="ticker-time">28s ago</span>
+                    </div>
+                    <div class="ticker-item eng-item">
+                        <span class="ticker-avatar">🏴󠁧󠁢󠁥󠁮󠁧󠁿</span>
+                        <span class="ticker-text"><strong>Sophie W.</strong> predicted <strong>England</strong> to win (3-2)</span>
+                        <span class="ticker-time">45s ago</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2026 FIFA Prediction Arena. Created for high-stakes football enthusiasts.</p>
+            <div class="footer-links">
+                <a href="#">Official Rules</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Live Odds</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Prediction Success Modal / VIP Ticket -->
+    <div class="modal-overlay" id="ticket-modal">
+        <div class="modal-content glass-card">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div class="ticket-header">
+                <span class="ticket-badge">✨ OFFICIAL VIP TICKET ✨</span>
+                <h3 id="ticket-title">Prediction Confirmed!</h3>
+                <p>Your official match prediction has been recorded in the system.</p>
+            </div>
+            <div class="ticket-card" id="vip-ticket-box">
+                <div class="ticket-watermark" id="ticket-watermark">⚽</div>
+                <div class="ticket-top">
+                    <div class="ticket-match">
+                        <span>ARGENTINA</span>
+                        <span class="ticket-vs">VS</span>
+                        <span>ENGLAND</span>
+                    </div>
+                    <span class="ticket-id" id="ticket-id">ID: #FP-8492</span>
+                </div>
+                <div class="ticket-body">
+                    <div class="ticket-info">
+                        <span class="label">PREDICTED WINNER</span>
+                        <span class="value winner-value" id="ticket-winner">Argentina 🇦🇷</span>
+                    </div>
+                    <div class="ticket-row">
+                        <div class="ticket-info">
+                            <span class="label">PREDICTED SCORE</span>
+                            <span class="value" id="ticket-score">2 - 1</span>
+                        </div>
+                        <div class="ticket-info">
+                            <span class="label">PREDICTOR NAME</span>
+                            <span class="value" id="ticket-name">Lionel Messi</span>
+                        </div>
+                    </div>
+                    <div class="ticket-row">
+                        <div class="ticket-info">
+                            <span class="label">PHONE REGISTERED</span>
+                            <span class="value" id="ticket-phone">+1 •••• 2834</span>
+                        </div>
+                        <div class="ticket-info">
+                            <span class="label">STATUS</span>
+                            <span class="value text-success">Verified ✅</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="ticket-footer">
+                    <span>LUSAIL STADIUM • MATCHDAY 1</span>
+                    <span class="barcode">||| |||| | |||||| || | ||||</span>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-outline" onclick="window.print()">🖨️ Save Ticket</button>
+                <button class="btn btn-primary" onclick="closeModal()">Done & Back to Arena</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <script src="script.js"></script>
+</body>
+</html>
